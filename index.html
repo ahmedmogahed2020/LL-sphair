@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Landing Page</title>
+  <meta name="description" content="Landing Page" />
+  <meta name="theme-color" content="#ff6fa8"/>
+
+  <style>
+    :root{
+      /* ✅ Pink page background */
+      --bg0:#ffd1e3;
+      --bg1:#ffb4d2;
+
+      /* cards become "soft blocks" */
+      --card: rgba(255,255,255,.55);
+      --card2: rgba(255,255,255,.40);
+
+      /* ✅ remove borders look */
+      --stroke: transparent;
+      --stroke2: transparent;
+
+      /* ✅ strong readable text on pink */
+      --text:#2a0f1c;
+      --muted: rgba(42,15,28,.78);
+      --muted2: rgba(42,15,28,.62);
+
+      /* accents */
+      --a:#ff2f7a;
+      --b:#b100ff;
+      --c:#00bcd4;
+
+      --ok:#0f9d58;
+      --warn:#b45309;
+
+      --shadow: 0 16px 46px rgba(42,15,28,.16);
+      --shadow2: 0 10px 26px rgba(42,15,28,.12);
+
+      --r:22px;
+      --r2:16px;
+      --max: 1100px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, "Noto Kufi Arabic", "Cairo", sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -10%, rgba(255,47,122,.18), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(177,0,255,.12), transparent 60%),
+        radial-gradient(900px 520px at 60% 115%, rgba(0,188,212,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      color: var(--text);
+      line-height:1.75;
+      padding-bottom: 18px;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:18px 14px 28px; }
+
+    /* ===== Top Notice ===== */
+    .topbar{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      padding:12px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.55);
+      box-shadow: var(--shadow2);
+      margin: 10px 0 14px;
+    }
+    .topbar .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 12px; border-radius:999px;
+      background: linear-gradient(90deg, rgba(255,47,122,.18), rgba(177,0,255,.10));
+      font-weight:950;
+      letter-spacing:.2px;
+      white-space:nowrap;
+      color: #2a0f1c;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 6px rgba(15,157,88,.18);
+    }
+
+    /* ✅ make the sentence visible + has its own bg */
+    .topbar .mini{
+      color: rgba(42,15,28,.88);
+      font-size:14px;
+      font-weight: 900;
+      white-space: normal;
+      max-width: 62%;
+      line-height: 1.45;
+
+      background: rgba(255,255,255,.60);
+      padding: 8px 12px;
+      border-radius: 14px;
+      box-shadow: 0 10px 22px rgba(42,15,28,.10);
+    }
+    @media(max-width:520px){
+      .topbar{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        border-radius: 18px;
+      }
+      .topbar .mini{ max-width:100%; }
+    }
+
+    /* ===== Hero Card ===== */
+    .hero{
+      border-radius: calc(var(--r) + 6px);
+      background: rgba(255,255,255,.40);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      border: none; /* ✅ no borders */
+    }
+
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 14px;
+    }
+    @media(min-width: 920px){
+      .heroGrid{
+        grid-template-columns: 1.05fr .95fr;
+        gap: 18px;
+        padding: 18px;
+      }
+    }
+
+    /* ===== Gallery ===== */
+    .gallery{
+      border-radius: var(--r);
+      background: rgba(255,255,255,.35);
+      padding: 12px;
+      border:none; /* ✅ */
+    }
+
+    .mainImgWrap{
+      position:relative;
+      border-radius: 18px;
+      overflow:hidden;
+      background: rgba(255,255,255,.55);
+      box-shadow: var(--shadow2);
+      cursor: zoom-in;
+    }
+
+    .mainImg{
+      width:100%;
+      height: 360px;
+      object-fit: contain;
+      display:block;
+      padding: 14px;
+    }
+    @media(min-width: 920px){
+      .mainImg{ height: 430px; }
+    }
+
+    .zoomHint{
+      position:absolute;
+      left: 12px;
+      top: 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(42,15,28,.70);
+      color: rgba(255,255,255,.95);
+      font-size: 12px;
+      user-select:none;
+    }
+
+    /* Thumbs grid */
+    .thumbs{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media(min-width:520px){ .thumbs{ grid-template-columns: repeat(6, 1fr);} }
+
+    .thumbBtn{
+      border:none; /* ✅ remove borders */
+      border-radius: 14px;
+      padding: 6px;
+      background: rgba(255,255,255,.55);
+      cursor:pointer;
+      transition: transform .18s ease, filter .18s ease;
+      box-shadow: 0 10px 22px rgba(42,15,28,.10);
+      outline: none;
+    }
+    .thumbBtn:hover{ transform: translateY(-2px); filter: brightness(1.03); }
+    .thumbBtn[aria-selected="true"]{
+      box-shadow: 0 0 0 4px rgba(255,47,122,.22), 0 14px 30px rgba(42,15,28,.12);
+    }
+    .thumbBtn img{
+      width:100%;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 10px;
+      display:block;
+      background: rgba(255,255,255,.55);
+    }
+
+    /* ===== Info ===== */
+    .info{
+      border-radius: var(--r);
+      background: rgba(255,255,255,.35);
+      padding: 14px;
+      border:none; /* ✅ */
+    }
+
+    .kicker{
+      display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+      margin-bottom: 10px;
+    }
+    .chip{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.60);
+      color: rgba(42,15,28,.90);
+      font-size: 12.5px;
+      font-weight: 950;
+      white-space: nowrap;
+      box-shadow: 0 10px 22px rgba(42,15,28,.08);
+      border:none;
+    }
+    .chip b{ color: var(--a); }
+
+    .title{
+      font-size: 24px;
+      line-height: 1.25;
+      margin: 2px 0 8px;
+      font-weight: 1000;
+      letter-spacing:.2px;
+      color: #2a0f1c;
+    }
+    @media(min-width:920px){ .title{ font-size: 28px; } }
+
+    .sub{
+      margin:0 0 12px;
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .priceBox{
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,47,122,.14), rgba(255,255,255,.45));
+      padding: 12px;
+      box-shadow: var(--shadow2);
+      margin: 12px 0 12px;
+      border:none; /* ✅ */
+    }
+    .priceRow{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .priceNow{
+      font-size: 30px;
+      font-weight: 1000;
+      letter-spacing:.3px;
+      color:#2a0f1c;
+    }
+    .priceNow span{ font-size: 14px; font-weight: 950; color: rgba(42,15,28,.70); }
+    .priceWas{
+      color: rgba(42,15,28,.70);
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .save{
+      display:flex; gap:8px; align-items:center;
+      margin-top: 10px;
+      color: rgba(42,15,28,.88);
+      font-size: 13px;
+      font-weight: 950;
+      flex-wrap: wrap;
+    }
+    .save .pill{
+      padding:6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.60);
+      box-shadow: 0 10px 22px rgba(42,15,28,.08);
+    }
+    .save .pill strong{ color: var(--warn); }
+
+    .ctaRow{
+      display:flex;
+      gap:10px;
+      margin-top: 12px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 1000;
+      letter-spacing:.2px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      transition: transform .18s ease, filter .18s ease;
+      user-select:none;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btnPrimary{
+      flex: 1 1 240px;
+      color:#fff;
+      background: linear-gradient(90deg, var(--a), #ff4fb3, #ff2f7a);
+      box-shadow: 0 14px 34px rgba(255,47,122,.20);
+    }
+    .btn:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+    .bullets{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media(min-width:520px){ .bullets{ grid-template-columns: 1fr 1fr; } }
+    .b{
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.55);
+      color: rgba(42,15,28,.86);
+      font-weight: 900;
+      font-size: 13px;
+      box-shadow: 0 10px 22px rgba(42,15,28,.08);
+      border:none;
+    }
+    .b strong{ color: var(--ok); }
+
+    /* ===== Sections ===== */
+    .section{
+      margin-top: 14px;
+      border-radius: var(--r);
+      background: rgba(255,255,255,.35);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      border:none; /* ✅ */
+    }
+    .sectionHead{
+      padding: 14px 14px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+
+      background: rgba(255,255,255,.35); /* ✅ no white strip */
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size: 16.5px;
+      letter-spacing:.2px;
+      font-weight: 1000;
+      color: #2a0f1c;
+    }
+    .sectionBody{ padding: 14px; color: rgba(42,15,28,.88); }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media(min-width:920px){ .grid2{ grid-template-columns: 1fr 1fr; } }
+
+    .card{
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 10px 22px rgba(42,15,28,.08);
+      border:none; /* ✅ */
+    }
+    .card h3{
+      margin:0 0 6px;
+      font-size: 14.5px;
+      font-weight: 1000;
+      color:#2a0f1c;
+    }
+    .card p{ margin:0; color: rgba(42,15,28,.82); font-size: 13.5px; font-weight:800; }
+
+    .steps{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+    }
+    .step{
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 10px 22px rgba(42,15,28,.08);
+      border:none; /* ✅ */
+      font-weight: 850;
+      color: rgba(42,15,28,.86);
+    }
+    .step .num{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:28px; height:28px;
+      border-radius: 10px;
+      background: rgba(255,47,122,.18);
+      font-weight: 1000;
+      margin-left: 8px;
+    }
+
+    /* ===== Reviews ===== */
+    .reviewsTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .stars{
+      display:flex; gap:3px; align-items:center;
+      color: #b45309;
+      font-size: 14px;
+      letter-spacing: .4px;
+      font-weight: 1000;
+    }
+    .rating{
+      color: rgba(42,15,28,.85);
+      font-weight: 1000;
+      font-size: 13px;
+    }
+    .reviewsGrid{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media(min-width:720px){ .reviewsGrid{ grid-template-columns: 1fr 1fr; } }
+
+    .rev{
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 10px 22px rgba(42,15,28,.08);
+      border:none; /* ✅ */
+    }
+    .revHead{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      margin-bottom: 8px;
+    }
+    .who{ font-weight: 1000; font-size: 13.5px; color:#2a0f1c; }
+    .where{ color: rgba(42,15,28,.70); font-weight: 950; font-size: 12.5px; }
+    .rev p{ margin:0; color: rgba(42,15,28,.82); font-size: 13.5px; font-weight: 850; }
+
+    /* ===== FAQ ===== */
+    .faq{ display:grid; gap: 10px; }
+    details{
+      border-radius: 16px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 10px 22px rgba(42,15,28,.08);
+      border:none;
+      overflow:hidden;
+    }
+    summary{
+      cursor:pointer;
+      padding: 12px 12px;
+      font-weight: 1000;
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      color:#2a0f1c;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .chev{
+      width:26px; height:26px;
+      border-radius: 10px;
+      display:inline-flex; align-items:center; justify-content:center;
+      background: rgba(42,15,28,.10);
+      transition: transform .18s ease;
+      flex:0 0 auto;
+      font-weight: 1000;
+      color:#2a0f1c;
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+    .faqAns{
+      padding: 0 12px 12px;
+      color: rgba(42,15,28,.82);
+      font-size: 13.5px;
+      font-weight: 850;
+    }
+
+    /* ===== Lightbox ===== */
+    .lb{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(6px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index: 1000;
+      padding: 18px;
+    }
+    .lb.open{ display:flex; }
+    .lbBox{
+      max-width: 980px;
+      width: min(980px, 100%);
+      border-radius: 22px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 26px 80px rgba(0,0,0,.40);
+      overflow:hidden;
+    }
+    .lbTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      color:#2a0f1c;
+      font-weight: 1000;
+    }
+    .lbClose{
+      border:none;
+      background: rgba(42,15,28,.10);
+      color: #2a0f1c;
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor:pointer;
+      font-weight: 1000;
+    }
+    .lbImg{
+      width: 100%;
+      height: min(78vh, 720px);
+      object-fit: contain;
+      display:block;
+      padding: 14px;
+    }
+
+
+/* ===== Flatten mode: كله طبقة واحدة (بدون كروت وطبقات) ===== */
+
+/* 1) خفف الخلفية العامة */
+body{
+  background:
+    radial-gradient(900px 600px at 30% -10%, rgba(25,179,122,.22), transparent 55%),
+    radial-gradient(800px 600px at 90% 10%, rgba(191,255,229,.10), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1)) !important;
+}
+
+/* 2) خلّي الـ panel نفسه طبقة واحدة واضحة */
+.panel{
+  background: rgba(255,255,255,.06) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: none !important;
+}
+
+/* 3) شيل شكل “الكروت” وخليها نفس الطبقة */
+.card{
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+/* 4) خلي الهيدر (topbar) بسيط */
+.topbar{
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255,255,255,.10) !important;
+}
+
+/* 5) عناوين الأقسام بدل كارت */
+.card .hd{
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255,255,255,.10) !important;
+  padding: 14px 0 10px !important;
+}
+.card .bd{
+  padding: 14px 0 18px !important;
+}
+
+/* 6) قلّل تأثير الظلال في العناصر الداخلية */
+.hero, .thumb, details, .review, .seal, .priceRow, .tile, .bullet{
+  box-shadow: none !important;
+}
+
+/* 7) اختياري: قلل الـ floaters (النقط المتحركة) لو محسسها طبقات */
+.floaters{ opacity:.35 !important; }
+
+    
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar" aria-label="شريط معلومات">
+      <div class="badge"><span class="dot"></span> أصلي 100% • شحن سريع داخل مصر</div>
+      <div class="mini">Brazilian Brush لفرد وتنعيم الشعر ولمعان حريري وتقليل الهيشان ✨</div>
+    </div>
+
+    <section class="hero" aria-label="واجهة المنتج">
+      <div class="heroGrid">
+
+        <!-- ====== GALLERY ====== -->
+        <div class="gallery">
+          <div class="mainImgWrap" role="button" tabindex="0" id="mainZoom" aria-label="تكبير الصورة">
+            <div class="zoomHint">🔎 اضغط لتكبير</div>
+            <img id="mainImg" class="mainImg"
+                 src="https://i.postimg.cc/pVDs2Yqg/LSEXd-X4bz-AEs-Pum-ITqg-X9D4yr5c-UNzr-Nn-Pie-MTHc.webp"
+                 alt="Brazilian Brush - صورة المنتج الأساسية" />
+          </div>
+
+          <div class="thumbs" aria-label="صور المنتج - جريد">
+            <button class="thumbBtn" type="button" aria-selected="true" data-img="https://i.postimg.cc/vHcVZGzF/481948351_1145773923910176_1605750074672554396_n.jpg"><img src="https://i.postimg.cc/vHcVZGzF/481948351_1145773923910176_1605750074672554396_n.jpg" alt="صورة 1" /></button>
+            <button class="thumbBtn" type="button" aria-selected="false" data-img="https://i.postimg.cc/Nf5HjQx3/481956215_1145778507243051_4873981718877232485_n.jpg"><img src="https://i.postimg.cc/Nf5HjQx3/481956215_1145778507243051_4873981718877232485_n.jpg" alt="صورة 2" /></button>
+            <button class="thumbBtn" type="button" aria-selected="false" data-img="https://i.postimg.cc/8kyvG7hS/483361588_1145773660576869_8313362085776925315_n.jpg"><img src="https://i.postimg.cc/8kyvG7hS/483361588_1145773660576869_8313362085776925315_n.jpg" alt="صورة 3" /></button>
+            <button class="thumbBtn" type="button" aria-selected="false" data-img="https://i.postimg.cc/MKvQpzDk/499040664_1199437808543787_263337664120209860_n.jpg"><img src="https://i.postimg.cc/MKvQpzDk/499040664_1199437808543787_263337664120209860_n.jpg" alt="صورة 4" /></button>
+            <button class="thumbBtn" type="button" aria-selected="false" data-img="https://i.postimg.cc/BQXKnJg0/499475021_1199437805210454_9221940693009579991_n.jpg"><img src="https://i.postimg.cc/BQXKnJg0/499475021_1199437805210454_9221940693009579991_n.jpg" alt="صورة 5" /></button>
+          </div>
+        </div>
+
+        <!-- ====== INFO ====== -->
+        <aside class="info" aria-label="معلومات المنتج">
+          <div class="kicker">
+            <span class="chip">🇧🇷 برازيلي <b>أوريجنال</b></span>
+            <span class="chip">✅ ضمان <b>100%</b> أصلي</span>
+            <span class="chip">✨ فرد + لمعان</span>
+            <span class="chip">⭐ 4.8/5 (23)</span>
+          </div>
+
+          <h1 class="title">Brazilian Brush<br/>لفرد وتنعيم الشعر ولمعان حريري</h1>
+          <p class="sub">
+            لو شعرك هايش/منفوش/متعب من السشوار… المنتج ده بيدي نتيجة “سِلكي” وبيقلل الهيشان بشكل واضح،
+            مع نعومة ولمعان يبان من أول استخدام.
+          </p>
+
+          <div class="priceBox" aria-label="السعر والخصم">
+            <div class="priceRow">
+              <div class="priceNow">3349 <span>جنيه</span></div>
+              <div class="priceWas">قبل الخصم: <s>3800 جنيه</s></div>
+            </div>
+            <div class="save">
+              <span class="pill">خصم: <strong>12%</strong></span>
+              <span class="pill">وفّرت: <strong>451</strong> جنيه</span>
+              <span class="pill">عرض محدود 🔥</span>
+            </div>
+
+            <div class="ctaRow">
+              <a class="btn btnPrimary" href="#reviews">شوفي تقييمات العملاء ⭐</a>
+            </div>
+          </div>
+
+          <div class="bullets" aria-label="نقاط سريعة">
+            <div class="b">✅ يقلل الهيشان ويفرد الشعر بشكل واضح</div>
+            <div class="b">✅ لمعان حريري وملمس ناعم</div>
+            <div class="b">✅ مناسب للشعر الجاف والهايش والمعالج</div>
+            <div class="b">✅ نتائج قوية مع الالتزام بالتعليمات</div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ====== DESCRIPTION ====== -->
+    <section class="section" aria-label="وصف المنتج">
+      <div class="sectionHead"><h2>وصف المنتج</h2></div>
+      <div class="sectionBody">
+        <div class="grid2">
+          <div class="card">
+            <h3>بيعمل إيه؟</h3>
+            <p>
+              Brazilian Brush علاج فرد وتنعيم يقلل النفشة والهيشان، ويدي ملمس حريري ولمعان واضح.
+              مناسب للناس اللي بتعاني من التشابك والخشونة بسبب الحرارة أو الصبغات.
+            </p>
+          </div>
+          <div class="card">
+            <h3>يناسب مين؟</h3>
+            <p>
+              مناسب للشعر الهايش، الجاف، المتقصف، والمعالج/المصبوغ.
+              وكمان ممتاز لو عايزة نتيجة مرتبة لفترة أطول بدل السشوار اليومي.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== HOW TO USE ====== -->
+    <section class="section" aria-label="طريقة الاستخدام" id="how">
+      <div class="sectionHead"><h2>طريقة الاستخدام</h2></div>
+      <div class="sectionBody">
+        <ul class="steps">
+          <li class="step"><span class="num">1</span> اغسلي الشعر بشامبو تنظيف (يفضل شامبو مُنظّف) وجففيه 70–80%.</li>
+          <li class="step"><span class="num">2</span> قسّمي الشعر خصل، ووزّعي المنتج بعيد عن فروة الرأس 1 سم.</li>
+          <li class="step"><span class="num">3</span> اتركيه المدة المناسبة حسب نوع الشعر (حسب تعليمات العبوة/المختص).</li>
+          <li class="step"><span class="num">4</span> سشوار + مكواة بدرجات حرارة مناسبة لختم النتيجة.</li>
+          <li class="step"><span class="num">5</span> بعده استخدمي شامبو خالي من السلفات للحفاظ على النتيجة.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====== TIPS ====== -->
+    <section class="section" aria-label="نصائح مهمة للاستخدام">
+      <div class="sectionHead"><h2>نصائح مهمة</h2></div>
+      <div class="sectionBody">
+        <div class="grid2">
+          <div class="card"><h3>اختبار حساسية</h3><p>اعملي اختبار على خصلة/جزء صغير قبل الاستخدام الكامل.</p></div>
+          <div class="card"><h3>متتلمسيش فروة الرأس</h3><p>سيبي مسافة بسيطة عشان تتجنبي أي تهيج.</p></div>
+          <div class="card"><h3>شامبو مناسب</h3><p>استخدمي شامبو خالي من السلفات للحفاظ على الفرد.</p></div>
+          <div class="card"><h3>حرارة بذكاء</h3><p>اختاري حرارة المكواة حسب نوع شعرك عشان تحميه.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== REVIEWS ====== -->
+    <section class="section" aria-label="تقييمات العملاء" id="reviews">
+      <div class="sectionHead">
+        <div class="reviewsTop">
+          <h2>تقييمات العملاء (23 تقييم)</h2>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="rating">4.8/5 • ناس كتير رجعت تشتريه تاني ✅</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sectionBody">
+        <div class="reviewsGrid">
+          <div class="rev"><div class="revHead"><div><div class="who">نهى</div><div class="where">الزمالك – القاهرة</div></div><div class="stars">★★★★★</div></div><p>الهيشان قل جدًا والشعر بقى ناعم ولمعان واضح.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">مريم</div><div class="where">المعادي – القاهرة</div></div><div class="stars">★★★★★</div></div><p>أحسن من السشوار اليومي… النتيجة ثابتة وشعري اتفك بسهولة.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">سارة</div><div class="where">التجمع الخامس – القاهرة الجديدة</div></div><div class="stars">★★★★★</div></div><p>ملمس حرير! وفرق في النفشة من أول مرة.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">دينا</div><div class="where">الشيخ زايد – الجيزة</div></div><div class="stars">★★★★☆</div></div><p>ممتاز بس لازم تلتزمي بالشامبو المناسب بعده.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">هبة</div><div class="where">مصر الجديدة – القاهرة</div></div><div class="stars">★★★★★</div></div><p>شعري كان هايش جدًا… دلوقتي بقى مرتب طول الأسبوع.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">رانيا</div><div class="where">سموحة – الإسكندرية</div></div><div class="stars">★★★★★</div></div><p>لمعان وجمال… وبقيت بصفف بسرعة من غير تعب.</p></div>
+
+          <div class="rev"><div class="revHead"><div><div class="who">سلمى</div><div class="where">الدقي – الجيزة</div></div><div class="stars">★★★★★</div></div><p>نعومة خرافية وريحة لطيفة… والهيشان اختفى تقريبًا.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">ياسمين</div><div class="where">المهندسين – الجيزة</div></div><div class="stars">★★★★★</div></div><p>بجد فرق في التشابك… شعري بقى سهل التسريح.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">آية</div><div class="where">مدينة نصر – القاهرة</div></div><div class="stars">★★★★☆</div></div><p>نتيجة قوية… أهم حاجة تطبيق صح وختم بالمكواة.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">منة</div><div class="where">شيراتون – القاهرة</div></div><div class="stars">★★★★★</div></div><p>الشعر بقى ناعم ولامع… وبقيت أوفر وقت كبير.</p></div>
+
+          <div class="rev"><div class="revHead"><div><div class="who">بسنت</div><div class="where">الرحاب – القاهرة الجديدة</div></div><div class="stars">★★★★★</div></div><p>روعة للشعر المصبوغ… نعومة من غير تقصف.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">فرح</div><div class="where">مدينتي – القاهرة الجديدة</div></div><div class="stars">★★★★★</div></div><p>النفشة قلت جدًا… وبقى شكله “صالون” طول الوقت.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">نادين</div><div class="where">كورنيش المعادي – القاهرة</div></div><div class="stars">★★★★★</div></div><p>أحسن حاجة إني مش محتاجة سشوار يومي بعده.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">شيماء</div><div class="where">أكتوبر – الجيزة</div></div><div class="stars">★★★★☆</div></div><p>حلو جدًا… بس خليكي حريصة على العناية بعدها.</p></div>
+
+          <div class="rev"><div class="revHead"><div><div class="who">هند</div><div class="where">جاردن سيتي – القاهرة</div></div><div class="stars">★★★★★</div></div><p>فرق واضح… الشعر بقى أنعم وأسهل في التصفيف.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">نور</div><div class="where">المنيل – القاهرة</div></div><div class="stars">★★★★★</div></div><p>لمعان حلو جدًا… والنتيجة ثابتة.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">سُهى</div><div class="where">هليوبوليس – القاهرة</div></div><div class="stars">★★★★★</div></div><p>شعري كان منفوش… دلوقتي بقى مرتب وناعم.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">مها</div><div class="where">رشدي – الإسكندرية</div></div><div class="stars">★★★★★</div></div><p>تحفة… بقى عندي ملمس حرير فعلاً.</p></div>
+
+          <div class="rev"><div class="revHead"><div><div class="who">روان</div><div class="where">كفر عبده – الإسكندرية</div></div><div class="stars">★★★★★</div></div><p>أفضل فرد جربته… من غير ما يبوظ الشعر لو اتعمل صح.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">ليلى</div><div class="where">سان ستيفانو – الإسكندرية</div></div><div class="stars">★★★★★</div></div><p>مريح جدًا… والتسريح بقى سهل.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">جُمانة</div><div class="where">جليم – الإسكندرية</div></div><div class="stars">★★★★☆</div></div><p>قوي… بس استخدميه صح عشان أفضل نتيجة.</p></div>
+          <div class="rev"><div class="revHead"><div><div class="who">ريهام</div><div class="where">كومباوند بالم هيلز – أكتوبر</div></div><div class="stars">★★★★★</div></div><p>شعري بقى أملس ولمعان… وفر عليا وقت كتير.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== WHY US ====== -->
+    <section class="section" aria-label="ليه تشتري من متجرنا؟">
+      <div class="sectionHead"><h2>ليه تشتري من متجرنا؟</h2></div>
+      <div class="sectionBody">
+        <div class="grid2">
+          <div class="card"><h3>🇧🇷 برازيلي أوريجنال 100%</h3><p>كارد تأكيد: المنتج برازيلي أصلي 100% من مصدر موثوق.</p></div>
+          <div class="card"><h3>🚚 شحن سريع + تغليف محترم</h3><p>توصيل سريع داخل مصر وتغليف آمن يوصل سليم.</p></div>
+          <div class="card"><h3>💬 دعم سريع</h3><p>بنساعدك بطريقة الاستخدام المناسبة حسب نوع شعرك.</p></div>
+          <div class="card"><h3>✅ تجربة مضمونة</h3><p>منتجاتنا مختارة بعناية لنتائج واضحة ورضا العملاء.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FAQ ====== -->
+    <section class="section" aria-label="أسئلة شائعة">
+      <div class="sectionHead"><h2>أسئلة شائعة</h2></div>
+      <div class="sectionBody">
+        <div class="faq">
+          <details>
+            <summary>هل يناسب الشعر المصبوغ؟ <span class="chev">⌄</span></summary>
+            <div class="faqAns">نعم، لكن لازم عناية بعده بشامبو مناسب و ماسك ترطيب.</div>
+          </details>
+          <details>
+            <summary>النتيجة بتقعد قد إيه؟ <span class="chev">⌄</span></summary>
+            <div class="faqAns">بتختلف حسب نوع الشعر والعناية، وغالبًا بتكون أطول مع شامبو خالي من السلفات.</div>
+          </details>
+          <details>
+            <summary>هل ينفع للحوامل؟ <span class="chev">⌄</span></summary>
+            <div class="faqAns">يفضل استشارة مختص/دكتور قبل الاستخدام لأي منتجات فرد قوية.</div>
+          </details>
+          <details>
+            <summary>هل لازم مكواة؟ <span class="chev">⌄</span></summary>
+            <div class="faqAns">غالبًا لازم ختم بالحرارة للحصول على أفضل نتيجة وثبات.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" aria-hidden="true">
+    <div class="lbBox" role="dialog" aria-label="عرض الصورة بحجم كبير">
+      <div class="lbTop">
+        <b>عرض الصورة</b>
+        <button class="lbClose" type="button" id="lbClose">إغلاق ✕</button>
+      </div>
+      <img id="lbImg" class="lbImg" src="" alt="صورة مكبرة للمنتج" />
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const mainImg = document.getElementById('mainImg');
+      const thumbs  = Array.from(document.querySelectorAll('.thumbBtn'));
+      const mainZoom = document.getElementById('mainZoom');
+
+      function setMain(src){
+        mainImg.src = src;
+        thumbs.forEach(b => b.setAttribute('aria-selected', (b.dataset.img === src) ? 'true' : 'false'));
+      }
+      thumbs.forEach(btn => btn.addEventListener('click', () => setMain(btn.dataset.img)));
+
+      const lb = document.getElementById('lb');
+      const lbImg = document.getElementById('lbImg');
+      const lbClose = document.getElementById('lbClose');
+
+      function openLb(){
+        lbImg.src = mainImg.src;
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden','false');
+      }
+      function closeLb(){
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden','true');
+      }
+
+      mainZoom.addEventListener('click', openLb);
+      mainZoom.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') openLb(); });
+
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLb(); });
+    })();
+  </script>
+</body>
+</html>
